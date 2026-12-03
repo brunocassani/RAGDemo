@@ -2,6 +2,7 @@
 from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from llm import ask_llm
 
 DOCS = Path(__file__).parent / "knowledge_base"
 
@@ -22,6 +23,5 @@ def build_context(results):
     return "\n\n".join(f"[Source: {name}]\n{text}" for name, text, _ in results)
 
 def answer_with_rag(question: str, k: int = 2):
-    from llm import ask_llm
     results = retrieve(question, k)
     return ask_llm(question, build_context(results)), [name for name, _, _ in results]
